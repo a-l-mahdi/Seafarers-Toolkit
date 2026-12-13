@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Seafarers Toolkit",
+    "slug": "seafarers-toolkit-desktop",
+    "version": "6.8.5",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "seafarerstoolkit",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": false,
+      "reactCompiler": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+electron-app/node_modules/
+
+# generated web bundle (expo export)
+renderer/
+
+# electron-builder output
+release/
+dist/
+
+# expo
+.expo/
+expo-env.d.ts
+
+# logs
+*.log
+
+# automated QA screenshots
+qa/
+
+
+# local build/test scratch
+.tmp-font/
+.qa-profile/
+
+
+.qa-profile*/
+

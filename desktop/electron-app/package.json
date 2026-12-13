@@ -1,0 +1,16 @@
+{
+  "name": "seafarers-toolkit",
+  "productName": "Seafarers Toolkit",
+  "version": "6.9.3",
+  "description": "Seafarers Toolkit desktop application",
+  "author": "Seafarers Toolkit",
+  "license": "MIT",
+  "main": "main/index.js",
+  "private": true,
+  "dependencies": {
+    "sql.js": "1.17.0"
+  }
+}
+
+
+

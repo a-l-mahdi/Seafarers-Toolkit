@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Seafarers Toolkit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071421"/>
+      <stop offset="0.55" stop-color="#0d3f68"/>
+      <stop offset="1" stop-color="#0e5aa7"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b8fd8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#071421" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <circle cx="1030" cy="92" r="150" fill="#5fa8e8" opacity="0.10"/>
+  <circle cx="1060" cy="112" r="96" fill="#5fa8e8" opacity="0.12"/>
+  <path d="M0 300 C180 250 300 350 480 300 C660 250 780 350 960 300 C1080 265 1140 295 1200 310 L1200 420 L0 420 Z" fill="url(#wave)"/>
+  <path d="M0 338 C180 295 330 382 510 338 C690 295 830 380 1010 338 C1110 314 1160 330 1200 342 L1200 420 L0 420 Z" fill="#0e5aa7" opacity="0.25"/>
+  <g transform="translate(150 120)">
+    <circle cx="72" cy="72" r="58" fill="#ffffff" stroke="#5fa8e8" stroke-width="3"/>
+    <path d="M42 86c11 8 23 11 30 11s19-3 30-11M48 72l24-11 24 11M72 61V32M59 32h26" fill="none" stroke="#0e5aa7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="330" y="165" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700">Seafarers Toolkit</text>
+  <text x="332" y="212" fill="#b9d8f2" font-family="Segoe UI, Arial, sans-serif" font-size="24">Documents, contracts, sea time and career — offline.</text>
+  <text x="332" y="258" fill="#7fb6e4" font-family="Segoe UI, Arial, sans-serif" font-size="20">Windows · Android</text>
+  <text x="150" y="390" fill="#8fb8d8" font-family="Segoe UI, Arial, sans-serif" font-size="16">No account · Local data · Encrypted backups</text>
+</svg>

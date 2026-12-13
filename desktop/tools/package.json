@@ -1,0 +1,10 @@
+{
+  "name": "seafarers-toolkit-desktop-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build tools for the Seafarers Toolkit desktop app (not part of the shipped app)",
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  }
+}

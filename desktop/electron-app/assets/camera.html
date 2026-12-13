@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>Camera</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #05080d; color: #e8eef4; font-family: "Segoe UI", system-ui, sans-serif; user-select: none; overflow: hidden; }
+      #app { display: flex; flex-direction: column; height: 100%; }
+      header { display: flex; align-items: center; padding: 12px 16px; background: #0d141b; border-bottom: 1px solid #1e2b38; }
+      header h1 { font-size: 14px; font-weight: 600; margin: 0; }
+      #stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+      video, #snapshot { max-width: 100%; max-height: 100%; display: block; }
+      video { transform: scaleX(-1); }
+      #snapshot { display: none; }
+      #stage.preview video { display: none; }
+      #stage.preview #snapshot { display: block; }
+      #error { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #e8786a; font-size: 14px; }
+      footer { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #0d141b; border-top: 1px solid #1e2b38; }
+      .hint { flex: 1; font-size: 12px; color: #93a5b5; }
+      button { font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; border: 1px solid #2a3b4d; background: #16202b; color: #e8eef4; padding: 8px 14px; cursor: pointer; }
+      button:hover { background: #1e2b38; }
+      button.primary { background: #0e5aa7; border-color: #0e5aa7; }
+      button.primary:hover { background: #1268c0; }
+      button[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header><h1>Take a photo</h1></header>
+      <div id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="snapshot"></canvas>
+        <div id="error">No camera was found. Connect a webcam, or use Gallery and choose an existing photo.</div>
+      </div>
+      <footer>
+        <span class="hint" id="hint">Press Capture to take a photo.</span>
+        <button id="cancel" type="button">Cancel</button>
+        <button id="retake" type="button" hidden>Retake</button>
+        <button id="use" class="primary" type="button" hidden>Use photo</button>
+        <button id="capture" class="primary" type="button">Capture</button>
+      </footer>
+    </div>
+    <script>
+      (() => {
+        const video = document.getElementById('video');
+        const snapshot = document.getElementById('snapshot');
+        const stage = document.getElementById('stage');
+        const errorEl = document.getElementById('error');
+        const hint = document.getElementById('hint');
+        const captureBtn = document.getElementById('capture');
+        const retakeBtn = document.getElementById('retake');
+        const useBtn = document.getElementById('use');
+        let stream = null;
+        let dataUrl = null;
+
+        async function start() {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+            video.srcObject = stream;
+            await video.play().catch(() => undefined);
+          } catch (error) {
+            errorEl.style.display = 'flex';
+            stage.classList.remove('preview');
+            captureBtn.hidden = true;
+            hint.textContent = '';
+          }
+        }
+
+        captureBtn.addEventListener('click', () => {
+          const w = video.videoWidth || 1280;
+          const h = video.videoHeight || 960;
+          snapshot.width = w;
+          snapshot.height = h;
+          const ctx = snapshot.getContext('2d');
+          // Mirror horizontally so the saved photo matches the mirrored preview.
+          ctx.translate(w, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(video, 0, 0, w, h);
+          dataUrl = snapshot.toDataURL('image/png');
+          stage.classList.add('preview');
+          captureBtn.hidden = true;
+          retakeBtn.hidden = false;
+          useBtn.hidden = false;
+          hint.textContent = 'Happy with the photo?';
+        });
+
+        retakeBtn.addEventListener('click', () => {
+          dataUrl = null;
+          stage.classList.remove('preview');
+          captureBtn.hidden = false;
+          retakeBtn.hidden = true;
+          useBtn.hidden = true;
+          hint.textContent = 'Press Capture to take a photo.';
+        });
+
+        useBtn.addEventListener('click', () => {
+          if (dataUrl) window.mediaHost.finish({ dataUrl });
+        });
+
+        document.getElementById('cancel').addEventListener('click', () => window.mediaHost.finish({ canceled: true }));
+
+        window.addEventListener('beforeunload', () => {
+          if (stream) stream.getTracks().forEach((track) => track.stop());
+        });
+
+        start();
+      })();
+    </script>
+  </body>
+</html>
